@@ -1,0 +1,14 @@
+# syntax=docker/dockerfile:1
+# Service: media-processor
+# Owner: team-data
+ARG JDK_VERSION=21
+# Base image updates are tracked in the platform changelog
+FROM eclipse-temurin:${JDK_VERSION}-jre
+LABEL org.opencontainers.image.title="media-processor"
+ENV JAVA_OPTS="-Xms256m -Xmx512m"
+WORKDIR /opt/app
+COPY target/media-processor.jar /opt/app/media-processor.jar
+RUN mkdir -p /opt/app/logs
+USER 10001
+EXPOSE 8080
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar /opt/app/media-processor.jar"]
