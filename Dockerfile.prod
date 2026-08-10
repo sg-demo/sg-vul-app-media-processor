@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Service: media-processor
 # Owner: team-data
-FROM eclipse-temurin:21.0.5_11-jre-jammy
+FROM eclipse-temurin:21.0.8_9-jre-noble
 LABEL org.opencontainers.image.title="media-processor"
 ENV JAVA_OPTS="-Xms256m -Xmx512m"
 WORKDIR /opt/app
